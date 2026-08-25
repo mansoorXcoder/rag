@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Pathan Mansoor Ali Khan · Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: rgba(255,255,255,0.08);
+    --text-primary: #f0f0f0;
+    --text-secondary: #888;
+    --text-muted: #555;
+    --accent: #c8a96e;
+    --accent2: #8b7355;
+    --white: #ffffff;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-full: 999px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 60px 20px 40px;
+  }
+
+  /* ── BRAND TAG ── */
+  .site-tag {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .site-tag span {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.25);
+    padding: 7px 20px;
+    border-radius: var(--radius-full);
+    background: rgba(200,169,110,0.04);
+  }
+
+  /* ── PROFILE ── */
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 100px;
+    height: 100px;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent), var(--surface), var(--accent2), var(--surface), var(--accent));
+    animation: spin 8s linear infinite;
+  }
+
+  .avatar-inner {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+  }
+
+  .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: var(--accent);
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+  }
+
+  .status-dot {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    background: #3ddc84;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px #3ddc84;
+    animation: pulse-dot 2s ease infinite;
+  }
+
+  .name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--white) 0%, var(--accent) 50%, var(--white) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 100%;
+    animation: shimmer 4s ease infinite;
+  }
+
+  .handle {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: -6px;
+    opacity: 0.7;
+  }
+
+  /* ── ROTATING BIO ── */
+  .bio-rotator {
+    width: 100%;
+    max-width: 340px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bio-slide {
+    position: absolute;
+    width: 100%;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.8;
+    padding: 0 8px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    pointer-events: none;
+  }
+
+  .bio-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .bio-slide.exit {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  .bio-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .bio-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .bio-dot.active {
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 20px;
+    animation: fadeUp 0.7s 0.25s ease both;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+
+  .divider-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── LINK BUTTONS ── */
+  .links { display: flex; flex-direction: column; gap: 10px; }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(200,169,110,0.06) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .link-btn::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: scaleY(0);
+  }
+
+  .link-btn:hover {
+    transform: translateX(4px) translateY(-1px);
+    border-color: rgba(200,169,110,0.25);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,169,110,0.1);
+  }
+
+  .link-btn:hover::before { opacity: 1; }
+  .link-btn:hover::after { opacity: 1; transform: scaleY(1); }
+  .link-btn:active { transform: translateX(2px) scale(0.99); }
+
+  .btn-instagram::after { background: linear-gradient(180deg, #f09433, #dc2743, #bc1888); }
+  .btn-instagram:hover { box-shadow: 0 8px 32px rgba(220,39,67,0.2), 0 0 0 1px rgba(220,39,67,0.15); }
+  .btn-linkedin::after { background: #0077b5; }
+  .btn-linkedin:hover { box-shadow: 0 8px 32px rgba(0,119,181,0.2), 0 0 0 1px rgba(0,119,181,0.15); }
+  .btn-github::after { background: #e8e8e8; }
+  .btn-github:hover { box-shadow: 0 8px 32px rgba(232,232,232,0.1), 0 0 0 1px rgba(232,232,232,0.1); }
+  .btn-twitter::after { background: #1da1f2; }
+  .btn-twitter:hover { box-shadow: 0 8px 32px rgba(29,161,242,0.2), 0 0 0 1px rgba(29,161,242,0.15); }
+  .btn-reddit::after { background: #ff4500; }
+  .btn-reddit:hover { box-shadow: 0 8px 32px rgba(255,69,0,0.2), 0 0 0 1px rgba(255,69,0,0.15); }
+  .btn-telegram::after { background: #229ed9; }
+  .btn-telegram:hover { box-shadow: 0 8px 32px rgba(34,158,217,0.2), 0 0 0 1px rgba(34,158,217,0.15); }
+  .btn-snapchat::after { background: #fffc00; }
+  .btn-snapchat:hover { box-shadow: 0 8px 32px rgba(255,252,0,0.15), 0 0 0 1px rgba(255,252,0,0.15); }
+
+  .link-btn:nth-child(1) { animation-delay: 0.3s; }
+  .link-btn:nth-child(2) { animation-delay: 0.35s; }
+  .link-btn:nth-child(3) { animation-delay: 0.4s; }
+  .link-btn:nth-child(4) { animation-delay: 0.45s; }
+  .link-btn:nth-child(5) { animation-delay: 0.5s; }
+  .link-btn:nth-child(6) { animation-delay: 0.55s; }
+  .link-btn:nth-child(7) { animation-delay: 0.6s; }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .link-btn:hover .btn-icon { transform: scale(1.1) rotate(-3deg); }
+  .btn-icon svg { width: 18px; height: 18px; }
+
+  .btn-text { flex: 1; }
+
+  .btn-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .btn-arrow {
+    color: var(--text-muted);
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .link-btn:hover .btn-arrow { transform: translateX(3px); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 48px;
+    animation: fadeUp 0.7s 0.65s ease both;
+  }
+
+  .connect-line {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+
+  .message-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .message-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .message-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .message-card textarea {
+    width: 100%;
+    min-height: 90px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .message-card textarea::placeholder { color: var(--text-muted); }
+  .message-card textarea:focus {
+    border-color: rgba(200,169,110,0.4);
+    box-shadow: 0 0 0 3px rgba(200,169,110,0.06);
+  }
+
+  .message-card input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .message-card input::placeholder { color: var(--text-muted); }
+  .message-card input:focus {
+    border-color: rgba(200,169,110,0.4);
+    box-shadow: 0 0 0 3px rgba(200,169,110,0.06);
+  }
+
+  .send-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #0a0a0a;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .send-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+
+  .send-btn:hover::before { transform: translateX(0); }
+  .send-btn:hover { box-shadow: 0 4px 20px rgba(200,169,110,0.4); }
+  .send-btn:active { transform: scale(0.98); }
+
+  .email-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+  }
+
+  .email-row:hover { border-color: rgba(200,169,110,0.25); color: var(--accent); }
+
+  .email-row span {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--surface2);
+    border: 1px solid rgba(200,169,110,0.3);
+    color: var(--accent);
+    padding: 12px 24px;
+    border-radius: var(--radius-full);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 6px #3ddc84; }
+    50% { box-shadow: 0 0 14px #3ddc84, 0 0 4px #3ddc84; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Brand -->
+  <div class="site-tag">
+    <span>Link Tree</span>
+  </div>
+
+  <!-- Profile -->
+  <div class="profile">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        <div class="avatar-placeholder"><img src="https://share.google/pwm1GMywOZT8N7FTp" alt="Mansoor"></div>
+        <!-- Replace with: <img src="https://api.dicebear.com/9.x/notionists/svg?seed=Aneka" alt="Mansoor"> -->
+      </div>
+      <div class="status-dot"></div>
+    </div>
+
+    <div class="name"> CONNECT WITH ME</div>
+    <div class="handle">I'm Shannu </div>
+
+    <!-- Rotating Bio -->
+    <div class="bio-rotator" id="bioRotator">
+      <div class="bio-slide active">Silent moves. Heavy goals. 💭🔥</div>
+      <div class="bio-slide">Built different. Think deeper. Move smarter.</div>
+      <div class="bio-slide">Calm face. Dangerous mindset. No noise. Just results. 🚀</div>
+      <div class="bio-slide">Improving 1% daily. 📈 Self-made in progress.</div>
+      <div class="bio-slide">Work in silence. Shine later. Discipline &gt; Motivation.</div>
+      <div class="bio-slide">Loyal. Focused. Unstoppable.</div>
+      <div class="bio-slide">Simple outside. Storm inside. 🌪️</div>
+      <div class="bio-slide">Not perfect. Just consistent.</div>
+      <div class="bio-slide">I stay quiet, observe deeply, and move with purpose. I don't chase attention; I chase growth, discipline, and the life I'm building silently.</div>
+    </div>
+
+    <div class="bio-dots" id="bioDots"></div>
+  </div>
+
+  <!-- Links -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">Connect</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="links">
+    <a href="https://instagram.com/shannu__p_._" target="_blank" class="link-btn btn-instagram">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs>
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" stroke="url(#ig)" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="url(#ig)"/>
+        </svg>
+      </div>
+      <div class="btn-text">
+        <div class="btn-name">Instagram</div>
+        <div class="btn-sub">@shannu__p_._</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+    <a href="https://linkedin.com/in/afrin-pathan-7b7828364/ " target="_blank" class="link-btn btn-linkedin">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="#0077b5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div class="btn-text">
+        <div class="btn-name">LinkedIn</div>
+        <div class="btn-sub">Afrin Pathan</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="https://github.com/mansoorXcoder" target="_blank" class="link-btn btn-github">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="#e8e8e8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </div>
+      <div class="btn-text">
+        <div class="btn-name">GitHub</div>
+        <div class="btn-sub">shannu073</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+<!--
+    <a href="https://twitter.com/ManssorX" target="_blank" class="link-btn btn-twitter">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="#1da1f2"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <div class="btn-text">
+        <div class="btn-name">Twitter / X</div>
+        <div class="btn-sub">@mansoor</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="https://reddit.com/u/mansoor-dev" target="_blank" class="link-btn btn-reddit">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="#ff4500"><circle cx="12" cy="12" r="10"/><path fill="#fff" d="M20 12a2 2 0 0 0-2-2 2 2 0 0 0-1.4.6A9.8 9.8 0 0 0 12.5 9l.9-4.1 2.7.6a1.5 1.5 0 1 0 .1-.8l-3-.7L12 8.1a9.8 9.8 0 0 0-4.1 1.5A2 2 0 1 0 5.6 13a3.6 3.6 0 0 0 0 .5c0 2.5 2.9 4.5 6.4 4.5s6.4-2 6.4-4.5a3.6 3.6 0 0 0 0-.5z"/></svg>
+      </div>
+      <div class="btn-text">
+        <div class="btn-name">Reddit</div>
+        <div class="btn-sub">u/mansoor</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+
+    <a href="https://t.me/mansoor_tm" target="_blank" class="link-btn btn-telegram">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="#229ed9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.94.44l-2.56-1.88-1.24 1.18c-.14.14-.26.26-.52.26l.18-2.62 4.72-4.26c.2-.18-.04-.28-.32-.1L7.6 13.96l-2.54-.8c-.55-.17-.56-.55.12-.8l9.92-3.82c.46-.16.86.1.71.8z"/></svg>
+      </div>
+      <div class="btn-text">
+        <div class="btn-name">Telegram</div>
+        <div class="btn-sub">@mansoor_tm</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+  -->
+    <a href="https://www.snapchat.com/add/shannupathan073?share_id=44npUZoeyfA&locale=en-US" target="_blank" class="link-btn btn-snapchat">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="#fffc00"><path d="M12.166.006C9.338-.113 6.67 1.15 5.064 3.417c-.624.9-.93 1.98-.875 3.07v.755c-.652.29-1.35.454-2.06.484-.11.012-.217.047-.31.103-.315.174-.483.536-.414.887.063.267.24.494.487.615.44.213.896.38 1.364.498-.16.338-.268.698-.32 1.07-.038.22.058.444.25.57.2.132.454.145.663.037.53-.28 1.025-.614 1.47-1 .705.92 1.702 1.578 2.83 1.87.
+    </a>
+        <div class="btn-name">Snapchat</div>
+        <div class="btn-sub">shannupathan073</div>
+      </div>
+      <div class="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+<!-- Add me on Snapchat! Username: shannupathan073 https://www.snapchat.com/add/shannupathan073?share_id=44npUZoeyfA&locale=en-US -->
+
+<!-- <a href="#" class="link-btn btn-game">
+  <div class="btn-icon">
+    🎮
+  </div>
+
+  <div class="btn-text">
+    <div class="btn-name">Free Fire</div>
+    <div class="btn-sub">ID: 2249085919</div>
+  </div>
+
+  <div class="btn-arrow">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</a> -->
+  </div> 
+
+  <!-- Footer 
+  <div class="footer">
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-text">Message</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="connect-line">Come connect with me.</p>
+
+    <div class="message-card">
+      <h3>Leave a Message</h3>
+      <p>Send me a reply — I read everything.</p>
+      <input type="text" id="msg-name" placeholder="Your name (optional)" />
+      <textarea id="msg-body" placeholder="Write something..."></textarea>
+      <button class="send-btn" onclick="sendMessage()">Send Message →</button>
+    </div>
+
+    <a href="mailto:your@email.com" class="email-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span>mansoor786p.edu@email.com</span>
+    </a>
+
+  </div>
+</div>
+-->
+<div class="toast" id="toast">Message sent! ✦</div>
+<script>
+  // ── Bio rotator ──
+  const slides = document.querySelectorAll('.bio-slide');
+  const dotsContainer = document.getElementById('bioDots');
+  let current = 0;
+  let timer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'bio-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(next) {
+    const dots = dotsContainer.querySelectorAll('.bio-dot');
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current].classList.remove('exit'), 700);
+    dots[current].classList.remove('active');
+    current = next;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    resetTimer();
+  }
+
+  function advance() { goTo((current + 1) % slides.length); }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(advance, 4500);
+  }
+
+  resetTimer();
+
+  // ── Toast ──
+  function sendMessage() {
+    const body = document.getElementById('msg-body').value.trim();
+    if (!body) { document.getElementById('msg-body').focus(); return; }
+    document.getElementById('msg-name').value = '';
+    document.getElementById('msg-body').value = '';
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
